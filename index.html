@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MarineCode — Páginas Web, Tiendas Online y Redes para tu Negocio</title>
   <meta name="description" content="Creamos páginas web, tiendas online y sistemas a medida listos para vender en celulares y computadores. Contacto directo: fullworkempresa@gmail.com. Respaldo certificado Cisco CCNA." />
   <meta name="theme-color" content="#0F2942" />
@@ -19,11 +19,11 @@
        Design Tokens & Base
        ========================================================================== */
     :root {
-      --bg-page: #F8FAFC;
+      --bg-page: #F1F5F9;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
+      --bg-subtle: #E8EEF5;
       --bg-navy: #0B1320;
-      --bg-navy-elevated: #111C2E;
+      --bg-navy-elevated: #121E33;
 
       --brand: #0F2942;
       --brand-hover: #0B1F33;
@@ -37,9 +37,13 @@
       --text-on-dark: #F1F5F9;
       --text-on-dark-muted: #94A3B8;
 
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --border-dark: rgba(148, 163, 184, 0.18);
+      --border: #D8E2EC;
+      --border-strong: #BDC9D7;
+      --border-dark: rgba(148, 163, 184, 0.22);
+
+      --shadow-sm: 0 2px 6px -1px rgba(15, 41, 66, 0.06), 0 1px 2px rgba(15, 41, 66, 0.04);
+      --shadow-md: 0 12px 28px -10px rgba(15, 41, 66, 0.14), 0 4px 10px -4px rgba(15, 41, 66, 0.06);
+      --shadow-navy: 0 18px 36px -14px rgba(11, 19, 32, 0.45);
 
       --success: #0F766E;
       --success-bg: #F0FDFA;
@@ -50,20 +54,21 @@
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-      --container-max: 1180px;
+      --container-max: 1720px;
       --topbar-height: 36px;
       --nav-height: 68px;
       --header-total: 104px;
       --radius-xs: 2px;
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 5px;
+      --radius-md: 8px;
+      --transition: 190ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -109,12 +114,12 @@
       max-width: var(--container-max);
       margin-left: auto;
       margin-right: auto;
-      padding-left: 24px;
-      padding-right: 24px;
+      padding-left: clamp(18px, 4vw, 64px);
+      padding-right: clamp(18px, 4.8vw, 76px);
     }
 
     .section {
-      padding: 84px 0;
+      padding: clamp(56px, 5.5vw, 96px) 0;
     }
 
     .section-eyebrow {
@@ -2175,6 +2180,159 @@
       .mk-store-grid .mk-product:last-child,
       .mk-corp-cols .mk-corp-col:last-child {
         display: none;
+      }
+    }
+
+    /* ==========================================================================
+       Fluid Widescreen Scaling, Subtle Depth & Android Parity
+       ========================================================================== */
+    .navbar {
+      box-shadow: 0 2px 10px -4px rgba(11, 19, 32, 0.08);
+    }
+
+    .hero {
+      padding-top: calc(var(--header-total) + clamp(36px, 4.5vw, 76px));
+      padding-bottom: clamp(48px, 5vw, 84px);
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+      gap: clamp(32px, 4vw, 76px);
+    }
+
+    .hero-visual {
+      box-shadow: var(--shadow-navy);
+    }
+
+    .hero-direct-contact,
+    .email-card,
+    .form-card,
+    .guarantee-banner,
+    .option-card,
+    .project-card,
+    .linkedin-card,
+    .options-extra-bar {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-card,
+    .project-card,
+    .linkedin-card {
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .option-card:hover,
+    .project-card:hover,
+    .linkedin-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .option-card.featured {
+      box-shadow: var(--shadow-md);
+    }
+
+    .validation-grid,
+    .services-grid,
+    .pillars-grid {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .validation-card,
+    .service-card,
+    .pillar-item {
+      transition: background-color var(--transition);
+    }
+
+    .validation-strip {
+      box-shadow: var(--shadow-navy);
+    }
+
+    .floating-contact-tab {
+      box-shadow: -4px 4px 18px rgba(11, 19, 32, 0.22);
+    }
+
+    .projects-grid,
+    .options-grid {
+      gap: clamp(20px, 2.2vw, 34px);
+    }
+
+    .mockup-window {
+      height: clamp(216px, 16vw, 268px);
+      box-shadow: 0 -2px 14px -4px rgba(15, 41, 66, 0.1);
+    }
+
+    .btn-primary {
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.18);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 12px rgba(14, 116, 144, 0.28);
+    }
+
+    /* Widescreen PC monitors (>= 1440px): fill viewport cleanly without empty sidebars */
+    @media (min-width: 1440px) {
+      .hero-content h1 {
+        font-size: clamp(2.65rem, 3.2vw, 3.6rem);
+      }
+
+      .hero-subtitle,
+      .hero-direct-contact {
+        max-width: 640px;
+      }
+
+      .section-header {
+        max-width: 780px;
+      }
+
+      .service-card,
+      .option-card {
+        padding: 36px 34px;
+      }
+
+      .project-content {
+        padding: 28px 32px 30px;
+      }
+
+      .form-card {
+        padding: 40px 42px;
+      }
+    }
+
+    /* Android & small mobile parity: crisp touch targets and safe-area spacing */
+    @media (max-width: 820px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .btn,
+      .copy-btn,
+      .linkedin-btn,
+      .filter-btn {
+        min-height: 44px;
+      }
+
+      .topbar-copy {
+        min-height: 28px;
+        padding: 3px 10px;
+      }
+
+      .floating-contact-tab {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        box-shadow: 0 6px 18px rgba(11, 19, 32, 0.28);
+      }
+
+      .footer {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .option-card:hover,
+      .project-card:hover,
+      .linkedin-card:hover {
+        transform: none;
       }
     }
   </style>
