@@ -863,6 +863,113 @@
       border-bottom-color: #FFFFFF;
     }
 
+    /* Founder LinkedIn Verification Panel */
+    .linkedin-validation {
+      margin-top: 24px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+    }
+
+    .linkedin-validation-head {
+      margin-bottom: 18px;
+    }
+
+    .linkedin-validation-head h3 {
+      font-size: 1.08rem;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+    }
+
+    .linkedin-validation-head p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .linkedin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .linkedin-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color var(--transition);
+    }
+
+    .linkedin-card:hover {
+      border-color: var(--accent);
+    }
+
+    .linkedin-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .linkedin-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--brand);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .linkedin-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+
+    .linkedin-meta span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      background-color: #0A66C2;
+      color: #FFFFFF;
+      border: 1px solid #0A66C2;
+      border-radius: var(--radius-xs);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1;
+      transition: background-color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .linkedin-btn:hover {
+      background-color: #004182;
+      border-color: #004182;
+    }
+
+    .linkedin-btn svg {
+      flex-shrink: 0;
+    }
+
     /* ==========================================================================
        Showcase / Modelos Predefinidos
        ========================================================================== */
@@ -1753,6 +1860,62 @@
       gap: 10px;
     }
 
+    .form-success-alert {
+      margin: 12px 0 16px;
+      padding: 12px 14px;
+      background-color: #FFFFFF;
+      border: 1px solid #0E7490;
+      border-left: 3px solid #0E7490;
+      border-radius: var(--radius-xs);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--text-strong);
+    }
+
+    .form-success-alert strong {
+      color: var(--brand);
+    }
+
+    /* Floating Side Contact Tab */
+    .floating-contact-tab {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      background-color: var(--brand);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background-color var(--transition), padding-right var(--transition);
+    }
+
+    .floating-contact-tab:hover {
+      background-color: var(--accent);
+      padding-right: 14px;
+    }
+
+    .floating-contact-tab span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .floating-contact-tab svg {
+      flex-shrink: 0;
+    }
+
     /* Footer */
     .footer {
       background-color: var(--bg-surface);
@@ -1822,7 +1985,8 @@
         grid-template-columns: 1fr;
       }
 
-      .validation-grid {
+      .validation-grid,
+      .linkedin-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -1856,13 +2020,39 @@
 
       .services-grid,
       .projects-grid,
-      .pillars-grid {
+      .pillars-grid,
+      .linkedin-grid {
         grid-template-columns: 1fr;
       }
 
       .form-row {
         grid-template-columns: 1fr;
         gap: 0;
+      }
+
+      .floating-contact-tab {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
+        transform: none;
+        flex-direction: row;
+        padding: 11px 16px;
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius-sm);
+        letter-spacing: 0.02em;
+      }
+
+      .floating-contact-tab:hover {
+        padding-right: 16px;
+      }
+
+      .floating-contact-tab span {
+        writing-mode: horizontal-tb;
+        transform: none;
+      }
+
+      .footer {
+        padding-bottom: 84px;
       }
     }
 
@@ -2055,8 +2245,8 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
                 <div>
-                  <strong>Dominio, seguridad HTTPS y bajo costo</strong>
-                  <span>Te dejamos la página funcionando en internet y lista para aparecer en Google.</span>
+                  <strong>Dominio propio, sitio seguro y bajo costo</strong>
+                  <span>Tu página queda con candado de seguridad en el navegador y lista para aparecer en Google.</span>
                 </div>
               </li>
             </ul>
@@ -2130,11 +2320,11 @@
               </li>
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Estructura optimizada para Google (SEO base)</span>
+                <span>Estructura pensada para aparecer en Google</span>
               </li>
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Puesta en marcha en servidor seguro y soporte inicial</span>
+                <span>Publicada en servidor seguro y soporte inicial</span>
               </li>
             </ul>
             <button type="button" class="btn btn-primary btn-block quote-template-btn" data-template="Sitio Web Corporativo / Servicios">Cotizar esta opción</button>
@@ -2151,7 +2341,7 @@
               </li>
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Pedido rápido directo a WhatsApp o integración de pago</span>
+                <span>Pedido rápido directo a WhatsApp o pagos con tarjeta</span>
               </li>
               <li>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2167,7 +2357,7 @@
         </div>
 
         <div class="options-extra-bar">
-          <p><strong>¿Necesitas algo a medida?</strong> También desarrollamos paneles administrativos internos, automatizaciones, bases de datos y configuración de redes (Cisco CCNA).</p>
+          <p><strong>¿Necesitas algo a medida?</strong> También creamos paneles de control para tu negocio, automatización de tareas, bases de datos y redes/Wi-Fi empresarial (Cisco CCNA).</p>
           <button type="button" class="btn btn-ghost-dark btn-sm quote-template-btn" data-template="Sistema de Gestión / Panel Interno">Consultar proyecto a medida</button>
         </div>
       </div>
@@ -2191,7 +2381,7 @@
               </svg>
             </div>
             <h3>Certificación Cisco CCNA</h3>
-            <p>Contamos con respaldo técnico certificado en redes, enrutamiento, seguridad básica y continuidad de servicios.</p>
+            <p>Respaldo técnico certificado en redes, Wi-Fi empresarial, seguridad base y conexión estable para negocios.</p>
             <div class="validation-proof">Criterio técnico acreditado</div>
           </article>
 
@@ -2203,8 +2393,8 @@
               </svg>
             </div>
             <h3>Código propio, sin relleno</h3>
-            <p>No te entregamos una plantilla pesada llena de complementos que se rompen solos. Programamos estructuras limpias y livianas.</p>
-            <div class="validation-proof">HTML · CSS · JS · Sistemas</div>
+            <p>No te entregamos una plantilla pesada que se vuelve lenta. Hacemos páginas limpias, rápidas y fáciles de mantener.</p>
+            <div class="validation-proof">Desarrollo web a medida</div>
           </article>
 
           <article class="validation-card">
@@ -2215,8 +2405,8 @@
               </svg>
             </div>
             <h3>Pruebas antes de publicar</h3>
-            <p>Revisamos velocidad, adaptación en celulares, formularios, enlaces de WhatsApp y correo antes de entregarte el sitio.</p>
-            <div class="validation-proof">QA en escritorio y móvil</div>
+            <p>Revisamos velocidad, cómo se ve en celulares, botones de WhatsApp, formularios y correo antes de entregarte el sitio.</p>
+            <div class="validation-proof">Revisado en celular y PC</div>
           </article>
 
           <article class="validation-card">
@@ -2227,24 +2417,65 @@
               </svg>
             </div>
             <h3>Esta página es la prueba</h3>
-            <p>El mismo sitio que estás viendo carga al instante, funciona sin errores y está preparado para infraestructura segura.</p>
+            <p>El mismo sitio que estás viendo carga rápido, funciona en cualquier pantalla y cuenta con servidor en la nube.</p>
             <div class="validation-proof">Estándar real de entrega</div>
           </article>
+        </div>
+
+        <!-- Perfiles verificables en LinkedIn -->
+        <div class="linkedin-validation">
+          <div class="linkedin-validation-head">
+            <h3>Conoce a quienes hacen tu proyecto</h3>
+            <p>Puedes revisar directamente nuestros perfiles profesionales en LinkedIn para validar nuestra identidad y experiencia.</p>
+          </div>
+          <div class="linkedin-grid">
+            <div class="linkedin-card">
+              <div class="linkedin-person">
+                <div class="linkedin-avatar" aria-hidden="true">DS</div>
+                <div class="linkedin-meta">
+                  <strong>Diego Saldías</strong>
+                  <span>Cofundador · MarineCode</span>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/in/diego-saldias-40b568459/" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="Ver perfil de LinkedIn de Diego Saldías">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <span>Ver LinkedIn</span>
+              </a>
+            </div>
+
+            <div class="linkedin-card">
+              <div class="linkedin-person">
+                <div class="linkedin-avatar" aria-hidden="true">RM</div>
+                <div class="linkedin-meta">
+                  <strong>Rodrigo Manríquez</strong>
+                  <span>Cofundador · MarineCode</span>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/in/rodrigo-manr%C3%ADquez-64b8942b4/" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="Ver perfil de LinkedIn de Rodrigo Manríquez">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <span>Ver LinkedIn</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <div class="validation-strip">
           <div class="validation-strip-items">
             <span class="validation-strip-item">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Carga rápida</span>
+              <span>Carga rápida en celulares</span>
             </span>
             <span class="validation-strip-item">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>HTTPS / SSL activo</span>
+              <span>Sitio seguro con candado</span>
             </span>
             <span class="validation-strip-item">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Trato directo con quienes programan</span>
+              <span>Trato directo con nosotros</span>
             </span>
           </div>
           <a href="#proyectos">Ver ejemplos de páginas ↓</a>
@@ -2394,7 +2625,7 @@
                 </li>
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Optimización SEO base y despliegue rápido</span>
+                  <span>Pensada para aparecer en Google y cargar rápido</span>
                 </li>
               </ul>
               <button type="button" class="btn btn-ghost-dark btn-sm quote-template-btn" data-template="Sitio Web Corporativo / Servicios">Quiero algo similar</button>
@@ -2407,7 +2638,7 @@
               <div class="mockup-window">
                 <div class="mockup-bar">
                   <div class="mockup-bar-dots"><span></span><span></span><span></span></div>
-                  <div class="mockup-bar-url">panel.empresa.internal</div>
+                  <div class="mockup-bar-url">panel.tu-empresa.cl</div>
                   <div style="width:20px;"></div>
                 </div>
                 <div class="mockup-body" style="padding:10px;">
@@ -2423,20 +2654,20 @@
                       <div class="mk-kpis">
                         <div class="mk-kpi"><small>Activos</small><strong>142</strong></div>
                         <div class="mk-kpi"><small>Pendientes</small><strong>18</strong></div>
-                        <div class="mk-kpi"><small>Uptime</small><strong>99.9%</strong></div>
+                        <div class="mk-kpi"><small>En línea</small><strong>99.9%</strong></div>
                       </div>
                       <div class="mk-table">
                         <div class="mk-trow head">
-                          <span>Servicio</span><span>Nodo</span><span>Estado</span>
+                          <span>Área</span><span>Código</span><span>Estado</span>
                         </div>
                         <div class="mk-trow">
-                          <span>API Inventario</span><span>srv-01</span><span><span class="mk-badge ok">Activo</span></span>
+                          <span>Control Inventario</span><span>inv-01</span><span><span class="mk-badge ok">Activo</span></span>
                         </div>
                         <div class="mk-trow">
-                          <span>Enlace VLAN B</span><span>rtr-02</span><span><span class="mk-badge ok">Activo</span></span>
+                          <span>Red Oficina</span><span>red-02</span><span><span class="mk-badge ok">Activo</span></span>
                         </div>
                         <div class="mk-trow">
-                          <span>Sync Pagos</span><span>wrk-04</span><span><span class="mk-badge wait">Cola</span></span>
+                          <span>Cobros y Pagos</span><span>pag-04</span><span><span class="mk-badge wait">Cola</span></span>
                         </div>
                       </div>
                     </div>
@@ -2459,7 +2690,7 @@
                 </li>
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Conexión a base de datos SQL/NoSQL</span>
+                  <span>Base de datos ordenada y con respaldos</span>
                 </li>
               </ul>
               <button type="button" class="btn btn-ghost-dark btn-sm quote-template-btn" data-template="Sistema de Gestión / Panel Interno">Quiero algo similar</button>
@@ -2565,10 +2796,10 @@
               <span class="service-index">02</span>
             </div>
             <h3>Sistemas &amp; Software a Medida</h3>
-            <p>Paneles administrativos, automatizaciones, APIs y herramientas internas para ordenar datos y ahorrar tiempo operativo.</p>
+            <p>Paneles administrativos, automatización de tareas, conexiones entre plataformas y herramientas internas para ahorrar tiempo.</p>
             <div class="service-tags">
-              <span class="service-tag">Paneles internos</span>
-              <span class="service-tag">APIs</span>
+              <span class="service-tag">Paneles de control</span>
+              <span class="service-tag">Integraciones</span>
               <span class="service-tag">Automatización</span>
             </div>
           </article>
@@ -2586,10 +2817,10 @@
               <span class="service-index">03</span>
             </div>
             <h3>Redes e Infraestructura (Cisco CCNA)</h3>
-            <p>Diagnóstico, diseño y configuración de redes, seguridad básica, segmentación y optimización de conectividad para oficinas y locales.</p>
+            <p>Diagnóstico, diseño y configuración de redes, Wi-Fi empresarial, seguridad base y conexión estable para oficinas y locales.</p>
             <div class="service-tags">
               <span class="service-tag">Diagnóstico</span>
-              <span class="service-tag">Routing &amp; VLAN</span>
+              <span class="service-tag">Redes &amp; Wi-Fi</span>
               <span class="service-tag">Seguridad base</span>
             </div>
           </article>
@@ -2606,10 +2837,10 @@
               <span class="service-index">04</span>
             </div>
             <h3>Bases de Datos &amp; Despliegue</h3>
-            <p>Estructuración SQL/NoSQL y puesta en marcha en la nube orientada a estabilidad, respaldos claros y bajo costo mensual.</p>
+            <p>Organización de la información de tu negocio y publicación en la nube pensada para estabilidad, respaldos claros y bajo costo mensual.</p>
             <div class="service-tags">
-              <span class="service-tag">SQL / NoSQL</span>
-              <span class="service-tag">Cloudflare / VPS</span>
+              <span class="service-tag">Bases de datos</span>
+              <span class="service-tag">Servidor en la nube</span>
               <span class="service-tag">Bajo costo</span>
             </div>
           </article>
@@ -2759,8 +2990,18 @@
               Solicitud lista para enviar
             </h3>
             <p id="formSuccessText"></p>
+            <div class="form-success-alert">
+              <strong>Paso importante:</strong> para que nos llegue tu mensaje y podamos enviarte la cotización, tienes que <strong>acceder a tu correo</strong> con el botón de abajo y presionar <strong>Enviar</strong>. Si prefieres, también puedes copiar <strong>fullworkempresa@gmail.com</strong> y escribirnos directo.
+            </div>
             <div class="form-success-actions">
               <a href="mailto:fullworkempresa@gmail.com" id="mailtoFallback" class="btn btn-primary btn-sm">Abrir en mi correo</a>
+              <button type="button" class="copy-btn" data-copy-trigger>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Copiar correo</span>
+              </button>
               <button type="button" id="resetFormBtn" class="btn btn-outline btn-sm">Enviar otra consulta</button>
             </div>
           </div>
@@ -2796,6 +3037,15 @@
       <a href="mailto:fullworkempresa@gmail.com" class="footer-email">fullworkempresa@gmail.com</a>
     </div>
   </footer>
+
+  <!-- Floating Side Contact Tab -->
+  <a href="#contacto" class="floating-contact-tab" aria-label="Ir a la sección de contacto">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </svg>
+    <span>Contáctanos</span>
+  </a>
 
   <script>
     (function () {
@@ -2969,17 +3219,21 @@
           return;
         }
 
-        const subject = encodeURIComponent('[MarineCode] Cotización: ' + tipo);
+        const tipoLabel = tipoProyecto.selectedIndex >= 0
+          ? tipoProyecto.options[tipoProyecto.selectedIndex].text.trim()
+          : tipo;
+
+        const subject = encodeURIComponent('[MarineCode] Cotización: ' + tipoLabel);
         const body = encodeURIComponent(
           'Nombre: ' + nombre + '\n' +
           'Correo: ' + correo + '\n' +
-          'Opción elegida: ' + tipo + '\n\n' +
+          'Opción elegida: ' + tipoLabel + '\n\n' +
           'Mensaje:\n' + mensaje
         );
 
         mailtoFallback.setAttribute('href', 'mailto:' + emailValue + '?subject=' + subject + '&body=' + body);
         formSuccessText.textContent =
-          'Gracias, ' + nombre + '. Preparamos tu solicitud para "' + tipo + '". Haz clic en "Abrir en mi correo" para enviarla directo a ' + emailValue + '.';
+          'Gracias, ' + nombre + '. Preparamos tu solicitud para "' + tipoLabel + '". Aún falta un paso para que nos llegue.';
 
         contactForm.style.display = 'none';
         formSuccess.classList.add('visible');
