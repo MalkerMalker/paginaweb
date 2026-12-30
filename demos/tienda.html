@@ -3,136 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Demo Tienda Online — Taller Norte | MarineCode</title>
+  <title>Taller Norte — Tienda Online Demo | MarineCode</title>
+  <meta name="description" content="Demo interactiva de tienda online hecha por MarineCode: filtro por categoría, selector de molienda, carrito con cantidades y resumen listo para WhatsApp." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF8F5;
+      --bg: #FAF7F2;
       --surface: #FFFFFF;
+      --soft: #F1EBE2;
       --ink: #1C1917;
       --muted: #57534E;
-      --line: #E7E2DA;
+      --line: #E6DFD3;
       --accent: #9A3412;
       --accent-dark: #7C2D12;
-      --ok: #166534;
+      --ok: #15803D;
+      --r: 8px;
+      --r-sm: 5px;
+      --shadow-sm: 0 2px 10px -3px rgba(28, 25, 23, 0.08);
+      --shadow-md: 0 16px 34px -14px rgba(28, 25, 23, 0.18);
+      --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
-    .demo-banner {
-      background: #0B1320; color: #E2E8F0; font-size: 13px; padding: 9px 20px;
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; font-size: inherit; }
+
+    /* MarineCode Demo Bar */
+    .demo-bar {
+      background: #0B1320; color: #E2E8F0; font-size: 13px;
+      padding: 9px clamp(18px, 4vw, 56px);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .demo-banner a { color: #7DD3FC; text-decoration: none; font-weight: 500; }
-    .demo-banner a:hover { text-decoration: underline; }
-    .container { width: 100%; max-width: 1560px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); }
-    header.store-nav {
-      background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
+    .demo-bar strong { color: #FFFFFF; }
+    .demo-bar-links { display: flex; gap: 16px; align-items: center; }
+    .demo-bar a { color: #7DD3FC; text-decoration: none; font-weight: 500; }
+    .demo-bar a:hover { text-decoration: underline; }
+    .demo-bar a.cta-mini { background: #0E7490; color: #FFF; padding: 4px 10px; border-radius: 4px; text-decoration: none; }
+    .demo-bar a.cta-mini:hover { background: #0C6077; }
+
+    .container { width: 100%; max-width: 1560px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); }
+
+    /* Header */
+    .store-nav {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-    .brand { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 700; color: var(--ink); }
-    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 0.93rem; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; font-weight: 500; transition: color var(--ease); }
+    .nav-links a:hover { color: var(--ink); }
     .cart-btn {
-      background: var(--ink); color: #FFF; border: none; padding: 10px 16px; border-radius: 4px;
-      font-size: 0.88rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #FFF; border: none; padding: 10px 18px; border-radius: var(--r-sm);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: background var(--ease);
     }
     .cart-btn:hover { background: var(--accent); }
-    .hero { padding: 64px 0 52px; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
-    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 24px; }
-    .cta { display: inline-block; background: var(--accent); color: #FFF; padding: 12px 24px; border-radius: 4px; text-decoration: none; font-weight: 500; }
-    .cta:hover { background: var(--accent-dark); }
-    .hero-art {
-      background: #EFE9DF; border: 1px solid var(--line); border-radius: 6px; padding: 36px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    .cart-badge { background: var(--accent); color: #FFF; font-size: 0.78rem; padding: 2px 7px; border-radius: 999px; transition: background var(--ease); }
+    .cart-btn:hover .cart-badge { background: rgba(255,255,255,0.25); }
+
+    /* Announcement */
+    .promo-strip { background: var(--soft); border-bottom: 1px solid var(--line); text-align: center; font-size: 0.84rem; color: var(--muted); padding: 7px 16px; }
+    .promo-strip strong { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: clamp(32px, 4.5vw, 68px) 0 clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+    .kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px; display: block; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 4.3vw, 3.6rem); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.12rem); max-width: 500px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #FFF; padding: 13px 26px; border-radius: var(--r-sm);
+      text-decoration: none; font-weight: 600; border: none; cursor: pointer; transition: background var(--ease);
     }
-    .art-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
-    .art-tile strong { display: block; font-family: 'Fraunces', serif; font-size: 1.15rem; margin-bottom: 4px; }
-    .art-tile span { font-size: 0.85rem; color: var(--muted); }
-    .catalog { padding: 56px 0 80px; }
-    .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
-    .catalog-head h2 { font-family: 'Fraunces', serif; font-size: 1.9rem; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 13px 24px;
+      border-radius: var(--r-sm); text-decoration: none; font-weight: 600; transition: border-color var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.86rem; color: var(--muted); padding-top: 20px; border-top: 1px solid var(--line); }
+    .hero-photo {
+      border-radius: var(--r); overflow: hidden; border: 1px solid var(--line);
+      box-shadow: var(--shadow-md); aspect-ratio: 16 / 10; background: var(--soft);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Catalog */
+    .catalog { padding: clamp(48px, 5vw, 84px) 0; }
+    .catalog-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .catalog-head h2 { font-family: 'Fraunces', serif; font-size: clamp(1.75rem, 2.8vw, 2.3rem); line-height: 1.15; }
+    .catalog-head p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
     .f-btn {
-      background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 16px;
-      border-radius: 4px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+      transition: all var(--ease);
     }
+    .f-btn:hover { border-color: var(--ink); color: var(--ink); }
     .f-btn.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .search-input {
+      margin-left: auto; min-width: 220px; padding: 9px 14px; border: 1px solid var(--line);
+      border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-size: 0.9rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
     .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
-      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform var(--ease), box-shadow var(--ease);
     }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .card.hidden { display: none; }
-    .thumb {
-      height: 170px; display: flex; align-items: center; justify-content: center;
-      font-family: 'Fraunces', serif; font-size: 1.1rem; color: #FFF; letter-spacing: 0.02em;
+    .card-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 320ms ease; }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .tag-pill {
+      position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); color: var(--ink);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .t1 { background: #44403C; } .t2 { background: #7C2D12; } .t3 { background: #292524; }
-    .t4 { background: #3F6212; } .t5 { background: #92400E; } .t6 { background: #57534E; }
+    .img-warm { filter: saturate(1.08) contrast(1.04); }
+    .img-dark { filter: brightness(0.88) contrast(1.08); }
+    .img-crop { object-position: right center; transform: scale(1.12); }
+
     .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
-    .cat { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .price { font-weight: 700; font-size: 1.05rem; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+    .card-desc { font-size: 0.89rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
+    .variant-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .v-pill {
+      background: var(--bg); border: 1px solid var(--line); color: var(--muted); font-size: 0.76rem;
+      padding: 4px 9px; border-radius: 4px; cursor: pointer; font-weight: 500;
+    }
+    .v-pill.active { background: var(--soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--bg); }
+    .price { font-weight: 700; font-size: 1.12rem; color: var(--ink); }
     .add-btn {
-      background: var(--ink); color: #FFF; border: none; padding: 8px 14px; border-radius: 4px;
-      font-size: 0.85rem; cursor: pointer;
+      background: var(--ink); color: #FFF; border: none; padding: 9px 16px; border-radius: var(--r-sm);
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: background var(--ease);
     }
     .add-btn:hover { background: var(--accent); }
+    .empty-msg { display: none; text-align: center; padding: 48px 20px; color: var(--muted); grid-column: 1 / -1; }
+
+    /* Trust Row */
+    .trust-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 44px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .trust-item strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .trust-item span { font-size: 0.9rem; color: var(--muted); }
+
     /* Drawer */
-    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(28,25,23,0.45); z-index: 40; }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(28, 25, 23, 0.45); z-index: 40; }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%); background: var(--surface);
-      z-index: 50; padding: 24px; display: flex; flex-direction: column; transform: translateX(100%);
-      transition: transform 220ms ease; border-left: 1px solid var(--line);
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 100%); background: var(--surface);
+      z-index: 50; padding: 22px; display: flex; flex-direction: column; transform: translateX(100%);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); border-left: 1px solid var(--line);
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .drawer-items { flex-grow: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 12px; }
-    .d-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .d-item small { display: block; color: var(--muted); }
-    .rm-btn { background: transparent; border: 1px solid var(--line); padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 12px; }
-    .drawer-foot { border-top: 1px solid var(--line); padding-top: 16px; }
-    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.08rem; margin-bottom: 14px; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .drawer-head strong { font-family: 'Fraunces', serif; font-size: 1.25rem; }
+    .close-btn { background: transparent; border: 1px solid var(--line); padding: 5px 11px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+    .ship-progress { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; color: var(--muted); }
+    .progress-bar { height: 6px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--ok); transition: width 240ms ease; }
+    .drawer-items { flex-grow: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 14px; }
+    .d-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--bg); }
+    .d-item strong { display: block; font-size: 0.94rem; }
+    .d-item small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .q-btn { width: 28px; height: 28px; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; cursor: pointer; font-weight: 700; }
+    .drawer-foot { border-top: 1px solid var(--line); padding-top: 14px; }
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    .sum-row.total { font-weight: 700; font-size: 1.12rem; color: var(--ink); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); margin-bottom: 14px; }
     .wa-order {
-      width: 100%; background: var(--ok); color: #FFF; border: none; padding: 12px; border-radius: 4px;
-      font-weight: 600; cursor: pointer; font-size: 0.95rem;
+      width: 100%; background: var(--ok); color: #FFF; border: none; padding: 13px; border-radius: var(--r-sm);
+      font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: background var(--ease);
     }
-    .order-msg { display: none; margin-top: 10px; font-size: 0.85rem; color: var(--ok); background: #F0FDF4; padding: 10px; border-radius: 4px; }
-    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
-    @media (max-width: 900px) { .hero-grid, .grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
-    .card, .art-tile { box-shadow: 0 2px 8px -2px rgba(28,25,23,0.06); transition: transform 180ms ease, box-shadow 180ms ease; }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(28,25,23,0.14); }
-    .demo-banner { padding: 9px clamp(18px, 4vw, 64px); }
-    .hero { padding: clamp(44px, 5vw, 84px) 0 clamp(40px, 4.5vw, 68px); }
-    .catalog { padding: clamp(44px, 4.5vw, 72px) 0 clamp(56px, 5.5vw, 92px); }
-    footer { padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
-    @media (min-width: 1440px) { .grid { gap: 28px; } .thumb { height: 210px; } }
-    @media (max-width: 600px) { .hero-grid, .grid { grid-template-columns: 1fr; } .hero-art { grid-template-columns: 1fr; } .cart-btn, .f-btn, .add-btn, .cta, .wa-order { min-height: 44px; } }
+    .wa-order:hover { background: #166534; }
+    .order-msg { display: none; margin-top: 10px; font-size: 0.82rem; color: #14532D; background: #F0FDF4; border: 1px solid #BBF7D0; padding: 10px; border-radius: var(--r-sm); white-space: pre-line; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--ink); color: #FFF; padding: 10px 18px; border-radius: 99px; font-size: 0.86rem; font-weight: 500;
+      opacity: 0; transition: all 220ms ease; z-index: 60; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    footer { padding: 30px 0 calc(30px + env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; margin-left: 0; }
+      .cart-btn, .f-btn, .add-btn, .btn-primary, .btn-ghost, .wa-order { min-height: 44px; }
+    }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    <span><strong>Ejemplo interactivo:</strong> Tienda Online creada por MarineCode (datos ficticios).</span>
-    <a href="../index.html#demos">← Volver a MarineCode</a>
+  <div class="demo-bar">
+    <span><strong>Demo interactiva:</strong> Tienda Online construida por MarineCode (datos ficticios).</span>
+    <div class="demo-bar-links">
+      <a href="../index.html#demos">← Volver a MarineCode</a>
+      <a href="../index.html#contacto" class="cta-mini">Quiero una tienda así</a>
+    </div>
   </div>
+
+  <div class="promo-strip">Despacho gratis en compras sobre <strong>$35.000</strong> · Tostado fresco cada lunes</div>
 
   <header class="store-nav">
     <div class="container nav-inner">
-      <div class="brand">Taller Norte</div>
-      <nav class="nav-links">
-        <a href="#catalogo">Café</a>
+      <a href="#" class="brand">Taller<span>Norte</span></a>
+      <nav class="nav-links" aria-label="Categorías">
+        <a href="#catalogo">Café de grano</a>
         <a href="#catalogo">Accesorios</a>
-        <a href="#catalogo">Envíos</a>
+        <a href="#envios">Envíos y pagos</a>
       </nav>
-      <button type="button" class="cart-btn" id="openCart">Carrito (<span id="cartCount">0</span>)</button>
+      <button type="button" class="cart-btn" id="openCart">
+        Carrito <span class="cart-badge" id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
@@ -140,15 +244,21 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <h1>Café de grano fresco y accesorios simples para tu cocina.</h1>
-          <p>Despacho en Santiago y regiones en 24–48 h. Elige tus productos, revisa el carrito y confirma tu pedido al instante.</p>
-          <a href="#catalogo" class="cta">Ver catálogo</a>
+          <span class="kicker">Tostaduría independiente · Santiago</span>
+          <h1>Café de grano fresco y accesorios pensados para durar.</h1>
+          <p>Elige tu molienda, arma tu pedido en segundos y confirma directo por WhatsApp o con tarjeta. Sin registros largos ni pasos innecesarios.</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primary">Explorar catálogo</a>
+            <a href="#envios" class="btn-ghost">Ver despachos</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Despacho 24–48 h</span>
+            <span>✓ Pago transferencia o tarjeta</span>
+            <span>✓ Atención directa</span>
+          </div>
         </div>
-        <div class="hero-art">
-          <div class="art-tile"><strong>Tostado semanal</strong><span>Bolsas de 250 g y 1 kg</span></div>
-          <div class="art-tile"><strong>Pago simple</strong><span>Transferencia o tarjeta</span></div>
-          <div class="art-tile"><strong>Envío Chile</strong><span>Stark / Chilexpress</span></div>
-          <div class="art-tile"><strong>Pedido directo</strong><span>Cierre rápido por WhatsApp</span></div>
+        <div class="hero-photo">
+          <img src="img/cafe-hero.jpg" alt="Café de especialidad y cafetera de goteo en mesa de piedra" />
         </div>
       </div>
     </section>
@@ -156,68 +266,39 @@
     <section class="catalog" id="catalogo">
       <div class="container">
         <div class="catalog-head">
-          <h2>Productos destacados</h2>
-          <div class="filters">
+          <div>
+            <h2>Catálogo disponible</h2>
+            <p>Filtra por categoría, busca un producto o prueba el carrito desplegable.</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="filters" role="tablist" aria-label="Filtrar productos">
             <button type="button" class="f-btn active" data-cat="todos">Todos</button>
             <button type="button" class="f-btn" data-cat="cafe">Café</button>
             <button type="button" class="f-btn" data-cat="accesorios">Accesorios</button>
+            <button type="button" class="f-btn" data-cat="packs">Packs</button>
           </div>
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar producto..." aria-label="Buscar producto" />
         </div>
-        <div class="grid" id="productGrid">
-          <article class="card" data-cat="cafe">
-            <div class="thumb t1">Andes Medio</div>
-            <div class="card-body">
-              <span class="cat">Café</span>
-              <h3>Blend Andes · 250 g</h3>
-              <p>Notas a cacao y nuez. Ideal para cafetera italiana o prensa francesa.</p>
-              <div class="card-foot"><span class="price">$9.990</span><button class="add-btn" data-name="Blend Andes 250g" data-price="9990">Agregar</button></div>
-            </div>
-          </article>
-          <article class="card" data-cat="cafe">
-            <div class="thumb t2">Sur Intenso</div>
-            <div class="card-body">
-              <span class="cat">Café</span>
-              <h3>Origen Sur · 500 g</h3>
-              <p>Cuerpo alto y tueste oscuro para espresso o café con leche.</p>
-              <div class="card-foot"><span class="price">$16.990</span><button class="add-btn" data-name="Origen Sur 500g" data-price="16990">Agregar</button></div>
-            </div>
-          </article>
-          <article class="card" data-cat="accesorios">
-            <div class="thumb t3">Prensa 600ml</div>
-            <div class="card-body">
-              <span class="cat">Accesorios</span>
-              <h3>Prensa Francesa Acero</h3>
-              <p>Doble pared térmica para mantener el calor por más tiempo.</p>
-              <div class="card-foot"><span class="price">$24.990</span><button class="add-btn" data-name="Prensa Francesa Acero" data-price="24990">Agregar</button></div>
-            </div>
-          </article>
-          <article class="card" data-cat="accesorios">
-            <div class="thumb t4">Molinillo</div>
-            <div class="card-body">
-              <span class="cat">Accesorios</span>
-              <h3>Molinillo Manual</h3>
-              <p>Molienda ajustable en 12 niveles con cuerpo metálico.</p>
-              <div class="card-foot"><span class="price">$29.990</span><button class="add-btn" data-name="Molinillo Manual" data-price="29990">Agregar</button></div>
-            </div>
-          </article>
-          <article class="card" data-cat="cafe">
-            <div class="thumb t5">Pack Casa</div>
-            <div class="card-body">
-              <span class="cat">Café</span>
-              <h3>Pack Degustación (3×250 g)</h3>
-              <p>Prueba tres perfiles distintos de tueste con despacho rebajado.</p>
-              <div class="card-foot"><span class="price">$26.990</span><button class="add-btn" data-name="Pack Degustación" data-price="26990">Agregar</button></div>
-            </div>
-          </article>
-          <article class="card" data-cat="accesorios">
-            <div class="thumb t6">Taza 300ml</div>
-            <div class="card-body">
-              <span class="cat">Accesorios</span>
-              <h3>Set 2 Tazas Cerámica</h3>
-              <p>Terminación mate artesanal apta para lavavajillas.</p>
-              <div class="card-foot"><span class="price">$14.990</span><button class="add-btn" data-name="Set 2 Tazas Cerámica" data-price="14990">Agregar</button></div>
-            </div>
-          </article>
+
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="trust-band" id="envios">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>Envíos a todo Chile</strong>
+          <span>Entrega en 24–48 h hábiles en Región Metropolitana y envíos por pagar a regiones.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Compra fácil y directa</strong>
+          <span>Arma tu carrito y envía el detalle listo a nuestro WhatsApp o paga por transferencia.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Tueste reciente garantizado</strong>
+          <span>Cada bolsa sale sellada con válvula y fecha de tueste de la misma semana.</span>
         </div>
       </div>
     </section>
@@ -227,74 +308,204 @@
   <aside class="drawer" id="drawer" aria-label="Carrito de compras">
     <div class="drawer-head">
       <strong>Tu carrito</strong>
-      <button type="button" class="rm-btn" id="closeCart">Cerrar</button>
+      <button type="button" class="close-btn" id="closeCart">Cerrar</button>
     </div>
-    <div class="drawer-items" id="cartItems"><p style="color:#57534E;font-size:0.9rem;">Tu carrito está vacío.</p></div>
+    <div class="ship-progress">
+      <span id="shipText">Agrega $35.000 para despacho gratis.</span>
+      <div class="progress-bar"><div class="progress-fill" id="shipBar"></div></div>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
     <div class="drawer-foot">
-      <div class="total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+      <div class="sum-row"><span>Subtotal</span><span id="subTotal">$0</span></div>
+      <div class="sum-row"><span>Despacho</span><span id="shipCost">Por calcular</span></div>
+      <div class="sum-row total"><span>Total estimado</span><span id="grandTotal">$0</span></div>
       <button type="button" class="wa-order" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
       <div class="order-msg" id="orderMsg"></div>
     </div>
   </aside>
 
-  <footer>Taller Norte — Página demo de ejemplo construida por MarineCode.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>Taller Norte — Ejemplo interactivo diseñado y programado por <strong>MarineCode</strong>.</footer>
 
   <script>
-    const cart = [];
-    const fmt = (n) => '$' + n.toLocaleString('es-CL');
-    const drawer = document.getElementById('drawer');
-    const backdrop = document.getElementById('backdrop');
-    const countEl = document.getElementById('cartCount');
-    const itemsEl = document.getElementById('cartItems');
-    const totalEl = document.getElementById('cartTotal');
-    const msgEl = document.getElementById('orderMsg');
+    (function () {
+      'use strict';
+      const FREE_SHIP = 35000;
+      const SHIP_FEE = 3990;
+      const fmt = (n) => '$' + n.toLocaleString('es-CL');
 
-    function renderCart() {
-      countEl.textContent = cart.length;
-      if (!cart.length) {
-        itemsEl.innerHTML = '<p style="color:#57534E;font-size:0.9rem;">Tu carrito está vacío.</p>';
-        totalEl.textContent = '$0';
-        return;
+      const products = [
+        { id: 'andes', cat: 'cafe', tag: 'Más vendido', name: 'Blend Andes · 250 g', desc: 'Tueste medio con notas a cacao amargo y nuez tostada.', price: 9990, img: 'img/cafe-beans.jpg', cls: '', variants: ['Grano entero', 'Italiana', 'Prensa'] },
+        { id: 'sur', cat: 'cafe', tag: 'Intenso', name: 'Origen Sur · 500 g', desc: 'Cuerpo alto para espresso o café con leche cremoso.', price: 16990, img: 'img/cafe-beans.jpg', cls: 'img-dark', variants: ['Grano entero', 'Espresso', 'Filtrado'] },
+        { id: 'molinillo', cat: 'accesorios', tag: 'Acero', name: 'Molinillo Manual Pro', desc: 'Muelas cónicas con 12 ajustes precisos de molienda.', price: 29990, img: 'img/cafe-grinder.jpg', cls: '', variants: ['Negro mate'] },
+        { id: 'set', cat: 'accesorios', tag: 'Cerámica', name: 'Set Filtrado & Tazas', desc: 'Jarra de vidrio y dos tazas artesanales beige.', price: 32990, img: 'img/cafe-hero.jpg', cls: '', variants: ['Set completo'] },
+        { id: 'pack', cat: 'packs', tag: 'Ahorra 15%', name: 'Pack Degustación 3×250 g', desc: 'Tres orígenes distintos para probar en casa o la oficina.', price: 26990, img: 'img/cafe-beans.jpg', cls: 'img-warm', variants: ['Grano entero', 'Molido medio'] },
+        { id: 'taza', cat: 'accesorios', tag: 'Nuevo', name: 'Taza Cerámica Artesanal', desc: 'Terminación mate de 300 ml, apta para lavavajillas.', price: 8990, img: 'img/cafe-grinder.jpg', cls: 'img-crop', variants: ['Arena mate'] }
+      ];
+
+      const selectedVariant = {};
+      products.forEach((p) => { selectedVariant[p.id] = p.variants[0]; });
+
+      let activeCat = 'todos';
+      let searchQuery = '';
+      const cart = new Map();
+
+      const grid = document.getElementById('productGrid');
+      const drawer = document.getElementById('drawer');
+      const backdrop = document.getElementById('backdrop');
+      const toast = document.getElementById('toast');
+      const orderMsg = document.getElementById('orderMsg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
       }
-      let total = 0;
-      itemsEl.innerHTML = cart.map((item, i) => {
-        total += item.price;
-        return `<div class="d-item"><div><strong>${item.name}</strong><small>${fmt(item.price)}</small></div><button class="rm-btn" data-rm="${i}">Quitar</button></div>`;
-      }).join('');
-      totalEl.textContent = fmt(total);
-      itemsEl.querySelectorAll('[data-rm]').forEach(btn => {
-        btn.onclick = () => { cart.splice(Number(btn.dataset.rm), 1); renderCart(); };
-      });
-    }
 
-    document.querySelectorAll('.add-btn').forEach(btn => {
-      btn.onclick = () => {
-        cart.push({ name: btn.dataset.name, price: Number(btn.dataset.price) });
-        renderCart();
-        msgEl.style.display = 'none';
-        drawer.classList.add('open'); backdrop.classList.add('open');
-      };
-    });
-
-    document.getElementById('openCart').onclick = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
-    document.getElementById('closeCart').onclick = backdrop.onclick = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
-
-    document.getElementById('checkoutBtn').onclick = () => {
-      if (!cart.length) return;
-      const summary = cart.map(i => `• ${i.name} (${fmt(i.price)})`).join('\n');
-      msgEl.style.display = 'block';
-      msgEl.textContent = 'En tu tienda real este botón abre WhatsApp con el detalle listo para enviar:\n' + summary;
-    };
-
-    document.querySelectorAll('.f-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
-        const cat = btn.dataset.cat;
-        document.querySelectorAll('#productGrid .card').forEach(c => {
-          c.classList.toggle('hidden', cat !== 'todos' && c.dataset.cat !== cat);
+      function renderProducts() {
+        const filtered = products.filter((p) => {
+          const matchCat = activeCat === 'todos' || p.cat === activeCat;
+          const q = searchQuery.trim().toLowerCase();
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
         });
+
+        if (!filtered.length) {
+          grid.innerHTML = '<p class="empty-msg" style="display:block;">No encontramos productos con esa búsqueda.</p>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map((p) => `
+          <article class="card">
+            <div class="card-img">
+              <span class="tag-pill">${p.tag}</span>
+              <img src="${p.img}" alt="${p.name}" class="${p.cls}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>${p.name}</h3>
+              <p class="card-desc">${p.desc}</p>
+              <div class="variant-row">
+                ${p.variants.map((v) => `<button type="button" class="v-pill ${selectedVariant[p.id] === v ? 'active' : ''}" data-pid="${p.id}" data-var="${v}">${v}</button>`).join('')}
+              </div>
+              <div class="card-foot">
+                <span class="price">${fmt(p.price)}</span>
+                <button type="button" class="add-btn" data-add="${p.id}">Agregar</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.v-pill').forEach((btn) => {
+          btn.onclick = () => {
+            selectedVariant[btn.dataset.pid] = btn.dataset.var;
+            renderProducts();
+          };
+        });
+
+        grid.querySelectorAll('[data-add]').forEach((btn) => {
+          btn.onclick = () => addToCart(btn.dataset.add);
+        });
+      }
+
+      function addToCart(id) {
+        const p = products.find((x) => x.id === id);
+        if (!p) return;
+        const variant = selectedVariant[id];
+        const key = id + '::' + variant;
+        if (cart.has(key)) cart.get(key).qty += 1;
+        else cart.set(key, { key, name: p.name, variant, price: p.price, qty: 1 });
+        orderMsg.style.display = 'none';
+        renderCart();
+        showToast('Agregado: ' + p.name);
+        openDrawer();
+      }
+
+      function renderCart() {
+        let count = 0, subtotal = 0;
+        cart.forEach((item) => { count += item.qty; subtotal += item.price * item.qty; });
+        document.getElementById('cartCount').textContent = count;
+
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIP) * 100));
+        document.getElementById('shipBar').style.width = pct + '%';
+        document.getElementById('shipText').textContent = subtotal >= FREE_SHIP
+          ? '¡Tienes despacho gratis incluido!'
+          : subtotal === 0 ? 'Agrega $35.000 para despacho gratis.' : 'Te faltan ' + fmt(FREE_SHIP - subtotal) + ' para despacho gratis.';
+
+        const ship = subtotal === 0 ? 0 : (subtotal >= FREE_SHIP ? 0 : SHIP_FEE);
+        document.getElementById('subTotal').textContent = fmt(subtotal);
+        document.getElementById('shipCost').textContent = subtotal === 0 ? 'Por calcular' : (ship === 0 ? 'Gratis' : fmt(ship));
+        document.getElementById('grandTotal').textContent = fmt(subtotal + ship);
+
+        const listEl = document.getElementById('cartItems');
+        if (!cart.size) {
+          listEl.innerHTML = '<p style="color:#57534E;font-size:0.9rem;">Tu carrito está vacío. Agrega un producto del catálogo para probar el flujo.</p>';
+          return;
+        }
+        listEl.innerHTML = Array.from(cart.values()).map((item) => `
+          <div class="d-item">
+            <div>
+              <strong>${item.name}</strong>
+              <small>${item.variant} · ${fmt(item.price)} c/u</small>
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" class="q-btn" data-dec="${item.key}" aria-label="Quitar uno">−</button>
+              <span style="min-width:18px;text-align:center;font-weight:600;">${item.qty}</span>
+              <button type="button" class="q-btn" data-inc="${item.key}" aria-label="Sumar uno">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-dec]').forEach((b) => {
+          b.onclick = () => {
+            const it = cart.get(b.dataset.dec);
+            if (!it) return;
+            if (it.qty <= 1) cart.delete(it.key); else it.qty -= 1;
+            renderCart();
+          };
+        });
+        listEl.querySelectorAll('[data-inc]').forEach((b) => {
+          b.onclick = () => {
+            const it = cart.get(b.dataset.inc);
+            if (it) { it.qty += 1; renderCart(); }
+          };
+        });
+      }
+
+      function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+      function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+
+      document.getElementById('openCart').onclick = openDrawer;
+      document.getElementById('closeCart').onclick = backdrop.onclick = closeDrawer;
+
+      document.getElementById('checkoutBtn').onclick = () => {
+        if (!cart.size) { showToast('Agrega al menos un producto primero'); return; }
+        let subtotal = 0;
+        const lines = [];
+        cart.forEach((it) => { subtotal += it.price * it.qty; lines.push(`• ${it.qty}× ${it.name} (${it.variant}) — ${fmt(it.price * it.qty)}`); });
+        const ship = subtotal >= FREE_SHIP ? 0 : SHIP_FEE;
+        orderMsg.style.display = 'block';
+        orderMsg.textContent = 'Vista demo — en tu tienda real esto abre WhatsApp con:\n' + lines.join('\n') + `\nTotal: ${fmt(subtotal + ship)} (${ship === 0 ? 'envío gratis' : 'incl. envío'})`;
       };
-    });
+
+      document.querySelectorAll('.f-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.f-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          activeCat = btn.dataset.cat;
+          renderProducts();
+        };
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      renderProducts();
+      renderCart();
+    })();
   </script>
 </body>
 </html>
