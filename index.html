@@ -1658,6 +1658,62 @@
       color: var(--text-on-dark-muted);
     }
 
+    /* Guarantee / Peace-of-mind Banner */
+    .guarantee-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .guarantee-copy h3 {
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      color: var(--brand);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .guarantee-copy p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .guarantee-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 24px;
+      border-left: 1px solid var(--border);
+    }
+
+    .guarantee-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.45;
+    }
+
+    .guarantee-points li svg {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guarantee-points strong {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
     /* ==========================================================================
        Contacto Section
        ========================================================================== */
@@ -1976,9 +2032,22 @@
     @media (max-width: 1024px) {
       .hero-grid,
       .about-grid,
-      .contact-grid {
+      .contact-grid,
+      .guarantee-banner {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 24px;
+      }
+
+      .guarantee-banner {
+        padding: 24px 20px;
+        margin-bottom: 36px;
+      }
+
+      .guarantee-points {
+        padding-left: 0;
+        padding-top: 18px;
+        border-left: none;
+        border-top: 1px solid var(--border);
       }
 
       .options-grid {
@@ -2901,6 +2970,31 @@
 
     <!-- Contacto y Cotización -->
     <section class="section contact-section" id="contacto">
+      <div class="container">
+        <!-- Compromiso de confianza antes de cotizar -->
+        <div class="guarantee-banner">
+          <div class="guarantee-copy">
+            <span class="section-eyebrow" style="margin-bottom:8px;">Sin compromiso ni letra chica</span>
+            <h3>No pierdes nada solicitando una cotización para tu emprendimiento.</h3>
+            <p>Cuéntanos qué tienes en mente y nosotros nos encargamos del resto: te mostramos avances reales y te entregamos todas las validaciones hasta que quedes conforme con tu página.</p>
+          </div>
+          <ul class="guarantee-points">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Cotización gratis:</strong> conoces el alcance y valor antes de decidir.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Validaciones en cada etapa:</strong> revisas el avance real y ajustamos lo necesario.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Conformidad antes del cierre:</strong> no damos el trabajo por terminado hasta que quedes satisfecho.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <div class="container contact-grid">
         <div class="contact-info">
           <span class="section-eyebrow">Contacto directo</span>
