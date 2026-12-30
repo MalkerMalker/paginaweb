@@ -1086,9 +1086,11 @@
             <a href="#" class="btn btn-wa" id="heroWaBtn" style="display:none;" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
           </div>
           <div class="hero-contact-line">
-            <span>Contacto directo:</span>
+            <span>Contacto:</span>
             <a href="mailto:fullworkempresa@gmail.com">fullworkempresa@gmail.com</a>
             <button type="button" class="copy-pill" data-copy>Copiar</button>
+            <span style="color:var(--line-strong);">·</span>
+            <a href="https://wa.me/56931925956" target="_blank" rel="noopener noreferrer">+56 9 3192 5956</a>
           </div>
         </div>
 
@@ -1263,7 +1265,6 @@
               <div class="founder-top">
                 <div class="founder-photo" aria-hidden="true">
                   <span>DS</span>
-                  <!-- Sube assets/diego.jpg y descomenta: <img src="assets/diego.jpg" alt="Diego Saldías" /> -->
                 </div>
                 <div>
                   <strong>Diego Saldías</strong>
@@ -1280,7 +1281,6 @@
               <div class="founder-top">
                 <div class="founder-photo" aria-hidden="true">
                   <span>RM</span>
-                  <!-- Sube assets/rodrigo.jpg y descomenta: <img src="assets/rodrigo.jpg" alt="Rodrigo Manríquez" /> -->
                 </div>
                 <div>
                   <strong>Rodrigo Manríquez</strong>
@@ -1353,6 +1353,22 @@
             </div>
             <button type="button" class="copy-pill" data-copy>Copiar correo</button>
           </div>
+
+          <div class="direct-box" style="margin-top:12px; border-color:var(--line-strong);">
+            <div>
+              <small>WhatsApp directo</small>
+              <a href="https://wa.me/56931925956?text=Hola%20MarineCode%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">+56 9 3192 5956</a>
+            </div>
+            <a href="https://wa.me/56931925956?text=Hola%20MarineCode%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Escribir por WhatsApp</a>
+          </div>
+
+          <div class="direct-box" style="margin-top:12px; border-color:var(--line-strong);">
+            <div>
+              <small>Reunión por videollamada</small>
+              <span style="font-weight:600; color:var(--ink);">Microsoft Teams / Google Meet</span>
+            </div>
+            <a href="#contacto" id="meetingBtn" class="btn btn-outline btn-sm">Agendar reunión</a>
+          </div>
         </div>
 
         <div class="form-card" id="formCard">
@@ -1383,6 +1399,7 @@
                 <option value="Sitio Web Empresa">Sitio Web Empresa (desde $220.000)</option>
                 <option value="Tienda Online / Catálogo">Tienda Online / Catálogo (desde $320.000)</option>
                 <option value="Sistema o Redes a medida">Sistema interno o Redes (Cisco CCNA)</option>
+                <option value="Reunión por videollamada (Teams)">Reunión por videollamada (Microsoft Teams)</option>
                 <option value="Aún no estoy seguro">Aún no estoy seguro / Quiero orientación</option>
               </select>
               <span class="err" id="errPlan">Selecciona una opción.</span>
@@ -1443,8 +1460,9 @@
          2. WHATSAPP_NUMBER: ej. '56912345678' (sin + ni espacios). Al llenarlo
             se activan automáticamente el botón de WhatsApp en Hero y el flotante.
          ===================================================================== */
-      const WEB3FORMS_ACCESS_KEY = '';
-      const WHATSAPP_NUMBER = '';
+      const WEB3FORMS_ACCESS_KEY = 'c09fc036-d581-40bc-8c62-fc79ec1fde33';
+      const WHATSAPP_NUMBER = '56931925956';
+      const MEETING_URL = ''; // Pega aquí tu link de Microsoft Bookings, Cal.com o Calendly
       const CONTACT_EMAIL = 'fullworkempresa@gmail.com';
 
       // Auto-enable WhatsApp CTAs if configured
@@ -1456,6 +1474,28 @@
         heroWa.style.display = 'inline-flex';
         waFloat.href = waUrl;
         waFloat.classList.add('enabled');
+      }
+
+      // Meeting button: opens external calendar link if set, else pre-fills form
+      const meetingBtn = document.getElementById('meetingBtn');
+      if (meetingBtn) {
+        if (MEETING_URL) {
+          meetingBtn.href = MEETING_URL;
+          meetingBtn.target = '_blank';
+          meetingBtn.rel = 'noopener noreferrer';
+        } else {
+          meetingBtn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            const f = document.getElementById('contactForm');
+            const st = document.getElementById('formStatus');
+            f.style.display = '';
+            st.classList.remove('visible');
+            document.getElementById('plan').value = 'Reunión por videollamada (Teams)';
+            document.getElementById('mensaje').value = 'Hola, me gustaría agendar una reunión breve por Microsoft Teams para revisar mi proyecto. Mi disponibilidad es: ';
+            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            window.setTimeout(function () { document.getElementById('nombre').focus({ preventScroll: true }); }, 450);
+          });
+        }
       }
 
       // Scale live demo iframes smoothly to fit their container width
