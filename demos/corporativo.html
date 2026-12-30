@@ -121,6 +121,66 @@
       .btn, .f-btn { min-height: 44px; }
       .hero-ctas .btn { width: 100%; }
     }
+
+    /* MarineCode Reference & Quality Guarantee Band */
+    .mc-note {
+      background: #0B1320;
+      color: #E2E8F0;
+      border-top: 3px solid #0E7490;
+      padding: clamp(32px, 4vw, 48px) clamp(18px, 4vw, 56px);
+    }
+    .mc-note-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .mc-note-copy { max-width: 720px; }
+    .mc-note-eyebrow {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #67E8F9;
+      margin-bottom: 8px;
+    }
+    .mc-note-copy h3 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .mc-note-copy p {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .mc-note-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .mc-note-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .mc-note-btn.primary { background: #0E7490; color: #FFFFFF; border: 1px solid #0E7490; }
+    .mc-note-btn.primary:hover { background: #0A586E; border-color: #0A586E; }
+    .mc-note-btn.ghost { background: transparent; color: #E2E8F0; border: 1px solid rgba(148,163,184,0.4); }
+    .mc-note-btn.ghost:hover { border-color: #FFFFFF; color: #FFFFFF; }
   </style>
 </head>
 <body>
@@ -267,6 +327,20 @@
       </div>
     </section>
   </main>
+
+  <section class="mc-note" aria-label="Nota de referencia MarineCode">
+    <div class="mc-note-inner">
+      <div class="mc-note-copy">
+        <span class="mc-note-eyebrow">MarineCode · Página únicamente de referencia</span>
+        <h3>La calidad de la entrega y tu satisfacción son nuestra prioridad.</h3>
+        <p>Esta demo es solo un ejemplo de base. Tu sitio final se construye 100% a la medida de tu marca, fotos y objetivos, cuidando velocidad, diseño y resultados para que cada peso de tu inversión se justifique.</p>
+      </div>
+      <div class="mc-note-actions">
+        <a href="../index.html#contacto" class="mc-note-btn primary">Cotizar mi página →</a>
+        <a href="../index.html#demos" class="mc-note-btn ghost">Ver más demos</a>
+      </div>
+    </div>
+  </section>
 
   <footer>Estudio Valdés — Ejemplo interactivo diseñado y programado por <strong>MarineCode</strong>.</footer>
 
