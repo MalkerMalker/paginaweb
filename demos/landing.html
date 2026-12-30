@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Landing — ClimaSur | MarineCode</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #F8FAFC; --surface: #FFF; --ink: #0F172A; --muted: #475569; --line: #E2E8F0; --accent: #0369A1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .demo-banner {
+      background: #0B1320; color: #E2E8F0; font-size: 13px; padding: 9px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-banner a { color: #7DD3FC; text-decoration: none; font-weight: 500; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+    .top { text-align: center; margin-bottom: 48px; }
+    .tag { display: inline-block; font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin-bottom: 14px; letter-spacing: -0.03em; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 600px; margin: 0 auto 28px; }
+    .btn { background: var(--accent); color: #FFF; padding: 13px 28px; border-radius: 5px; text-decoration: none; font-weight: 600; display: inline-block; }
+    .offer {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 36px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; margin-bottom: 40px;
+    }
+    .offer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .offer li { padding-left: 20px; position: relative; color: var(--muted); }
+    .offer li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .price-box { background: var(--bg); border: 1px solid var(--accent); border-radius: 6px; padding: 26px; text-align: center; }
+    .price-box small { color: var(--muted); display: block; margin-bottom: 4px; }
+    .price-box strong { font-size: 2.1rem; display: block; margin-bottom: 12px; color: var(--ink); }
+    .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; margin-bottom: 10px; }
+    .faq summary { font-weight: 600; cursor: pointer; }
+    .faq p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
+    @media (max-width: 720px) { .offer { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Ejemplo interactivo:</strong> Landing Page creada por MarineCode (datos ficticios).</span>
+    <a href="../index.html#demos">← Volver a MarineCode</a>
+  </div>
+  <div class="wrap">
+    <div class="top">
+      <span class="tag">ClimaSur · Instalación en 48 horas</span>
+      <h1>Mantención e instalación de aire acondicionado para tu casa u oficina.</h1>
+      <p class="lead">Servicio rápido en todo Santiago con equipo incluido, instalación limpia y garantía escrita de 12 meses.</p>
+      <a href="#oferta" class="btn">Ver valor y agendar</a>
+    </div>
+
+    <div class="offer" id="oferta">
+      <div>
+        <h2 style="margin-bottom:14px;">Qué incluye la instalación</h2>
+        <ul>
+          <li>Equipo inverter 12.000 BTU bajo consumo</li>
+          <li>Kit de cañerías y soportes incluidos</li>
+          <li>Instalación completa en una visita</li>
+          <li>Garantía de 12 meses por escrito</li>
+        </ul>
+      </div>
+      <div class="price-box">
+        <small>Valor referencial instalado</small>
+        <strong>$489.990</strong>
+        <a href="../index.html#contacto" class="btn" style="width:100%;">Quiero una landing así</a>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin-bottom:14px;">Preguntas frecuentes</h2>
+      <details open><summary>¿Cuánto tarda la visita?</summary><p>Agendamos dentro de 24 a 48 horas hábiles según comuna y disponibilidad.</p></details>
+      <details><summary>¿Incluye limpieza al terminar?</summary><p>Sí, dejamos el espacio ordenado y probamos el equipo junto a ti antes de retirarnos.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Transferencia o tarjeta al finalizar la instalación.</p></details>
+    </div>
+  </div>
+</body>
+</html>

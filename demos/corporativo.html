@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Sitio Empresa — Estudio Valdés | MarineCode</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF; --alt: #F4F5F6; --ink: #111827; --muted: #4B5563; --line: #E5E7EB; --accent: #1E3A5F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    .demo-banner {
+      background: #0B1320; color: #E2E8F0; font-size: 13px; padding: 9px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-banner a { color: #7DD3FC; text-decoration: none; font-weight: 500; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .btn { background: var(--accent); color: #FFF; padding: 10px 18px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; font-weight: 500; display: inline-block; border: none; cursor: pointer; }
+    .hero { padding: 72px 0; background: var(--alt); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); line-height: 1.14; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; max-width: 520px; }
+    .stats { background: #FFF; border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stats strong { display: block; font-size: 1.6rem; color: var(--accent); }
+    .stats span { font-size: 0.86rem; color: var(--muted); }
+    section.block { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 1.8rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin-bottom: 36px; max-width: 600px; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .svc { border: 1px solid var(--line); border-radius: 6px; padding: 26px; }
+    .svc h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent); }
+    .svc p { font-size: 0.92rem; color: var(--muted); }
+    .projects { background: var(--alt); }
+    .proj { background: #FFF; border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+    .proj small { color: var(--accent); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .proj h3 { margin: 6px 0; font-size: 1.08rem; }
+    .proj p { font-size: 0.9rem; color: var(--muted); }
+    .contact-box { background: var(--accent); color: #FFF; border-radius: 6px; padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .contact-box h2 { color: #FFF; margin-bottom: 6px; }
+    .contact-box p { color: #CBD5E1; }
+    .btn-white { background: #FFF; color: var(--accent); }
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 820px) { .hero-grid, .cols { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Ejemplo interactivo:</strong> Sitio Web de Empresa creado por MarineCode (datos ficticios).</span>
+    <a href="../index.html#demos">← Volver a MarineCode</a>
+  </div>
+  <header>
+    <div class="container nav">
+      <div class="logo">Estudio Valdés</div>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#obras">Obras</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#contacto" class="btn">Solicitar visita</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Obras menores, electricidad y mantención para empresas y locales.</h1>
+          <p>Atención en la Región Metropolitana y V Región. Presupuestos cerrados y cumplimiento de plazos con factura.</p>
+          <a href="#contacto" class="btn">Pedir presupuesto</a>
+        </div>
+        <div class="stats">
+          <div><strong>12 años</strong><span>de operación continua</span></div>
+          <div><strong>+85</strong><span>proyectos entregados</span></div>
+          <div><strong>24 h</strong><span>respuesta a consultas</span></div>
+          <div><strong>Garantía</strong><span>en cada trabajo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="servicios">
+      <div class="container">
+        <h2>Servicios principales</h2>
+        <p class="sub">Un solo equipo para resolver mantenciones sin coordinar varios contratistas.</p>
+        <div class="cols">
+          <div class="svc"><h3>Remodelaciones</h3><p>Oficinas, salas de venta, tabiquería, pintura e iluminación lista para operar.</p></div>
+          <div class="svc"><h3>Electricidad</h3><p>Tableros, aumentos de potencia, mantención preventiva y regularizaciones.</p></div>
+          <div class="svc"><h3>Mantención</h3><p>Planes mensuales para locales comerciales, clínicas y bodegas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block projects" id="obras">
+      <div class="container">
+        <h2>Trabajos recientes</h2>
+        <p class="sub">Ejemplos de cómo se muestra tu experiencia para generar confianza antes de cotizar.</p>
+        <div class="cols">
+          <div class="proj"><small>Providencia</small><h3>Remodelación oficina 180 m²</h3><p>Entrega en 3 semanas con nueva red eléctrica e iluminación LED.</p></div>
+          <div class="proj"><small>Viña del Mar</small><h3>Habilitación local comercial</h3><p>Pintura, piso vinílico y tablero certificado para apertura.</p></div>
+          <div class="proj"><small>Quilicura</small><h3>Mantención bodega</h3><p>Revisión de luminarias industriales y sellado de techumbre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>¿Necesitas una visita técnica?</h2>
+            <p>Escríbenos y coordinamos una evaluación en terreno sin costo dentro de Santiago.</p>
+          </div>
+          <a href="../index.html#contacto" class="btn btn-white">Quiero una web así →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Estudio Valdés — Sitio demo de ejemplo construido por MarineCode.</footer>
+</body>
+</html>

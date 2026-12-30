@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Tienda Online — Taller Norte | MarineCode</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #E7E2DA;
+      --accent: #9A3412;
+      --accent-dark: #7C2D12;
+      --ok: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .demo-banner {
+      background: #0B1320; color: #E2E8F0; font-size: 13px; padding: 9px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-banner a { color: #7DD3FC; text-decoration: none; font-weight: 500; }
+    .demo-banner a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.store-nav {
+      background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 700; color: var(--ink); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .cart-btn {
+      background: var(--ink); color: #FFF; border: none; padding: 10px 16px; border-radius: 4px;
+      font-size: 0.88rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .cart-btn:hover { background: var(--accent); }
+    .hero { padding: 64px 0 52px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 24px; }
+    .cta { display: inline-block; background: var(--accent); color: #FFF; padding: 12px 24px; border-radius: 4px; text-decoration: none; font-weight: 500; }
+    .cta:hover { background: var(--accent-dark); }
+    .hero-art {
+      background: #EFE9DF; border: 1px solid var(--line); border-radius: 6px; padding: 36px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .art-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
+    .art-tile strong { display: block; font-family: 'Fraunces', serif; font-size: 1.15rem; margin-bottom: 4px; }
+    .art-tile span { font-size: 0.85rem; color: var(--muted); }
+    .catalog { padding: 56px 0 80px; }
+    .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .catalog-head h2 { font-family: 'Fraunces', serif; font-size: 1.9rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn {
+      background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 16px;
+      border-radius: 4px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+    }
+    .f-btn.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .thumb {
+      height: 170px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif; font-size: 1.1rem; color: #FFF; letter-spacing: 0.02em;
+    }
+    .t1 { background: #44403C; } .t2 { background: #7C2D12; } .t3 { background: #292524; }
+    .t4 { background: #3F6212; } .t5 { background: #92400E; } .t6 { background: #57534E; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .cat { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-weight: 700; font-size: 1.05rem; }
+    .add-btn {
+      background: var(--ink); color: #FFF; border: none; padding: 8px 14px; border-radius: 4px;
+      font-size: 0.85rem; cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent); }
+    /* Drawer */
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(28,25,23,0.45); z-index: 40; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%); background: var(--surface);
+      z-index: 50; padding: 24px; display: flex; flex-direction: column; transform: translateX(100%);
+      transition: transform 220ms ease; border-left: 1px solid var(--line);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .drawer-items { flex-grow: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+    .d-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .d-item small { display: block; color: var(--muted); }
+    .rm-btn { background: transparent; border: 1px solid var(--line); padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 12px; }
+    .drawer-foot { border-top: 1px solid var(--line); padding-top: 16px; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.08rem; margin-bottom: 14px; }
+    .wa-order {
+      width: 100%; background: var(--ok); color: #FFF; border: none; padding: 12px; border-radius: 4px;
+      font-weight: 600; cursor: pointer; font-size: 0.95rem;
+    }
+    .order-msg { display: none; margin-top: 10px; font-size: 0.85rem; color: var(--ok); background: #F0FDF4; padding: 10px; border-radius: 4px; }
+    footer { background: var(--surface); border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 900px) { .hero-grid, .grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+    @media (max-width: 600px) { .hero-grid, .grid { grid-template-columns: 1fr; } .hero-art { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Ejemplo interactivo:</strong> Tienda Online creada por MarineCode (datos ficticios).</span>
+    <a href="../index.html#demos">← Volver a MarineCode</a>
+  </div>
+
+  <header class="store-nav">
+    <div class="container nav-inner">
+      <div class="brand">Taller Norte</div>
+      <nav class="nav-links">
+        <a href="#catalogo">Café</a>
+        <a href="#catalogo">Accesorios</a>
+        <a href="#catalogo">Envíos</a>
+      </nav>
+      <button type="button" class="cart-btn" id="openCart">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Café de grano fresco y accesorios simples para tu cocina.</h1>
+          <p>Despacho en Santiago y regiones en 24–48 h. Elige tus productos, revisa el carrito y confirma tu pedido al instante.</p>
+          <a href="#catalogo" class="cta">Ver catálogo</a>
+        </div>
+        <div class="hero-art">
+          <div class="art-tile"><strong>Tostado semanal</strong><span>Bolsas de 250 g y 1 kg</span></div>
+          <div class="art-tile"><strong>Pago simple</strong><span>Transferencia o tarjeta</span></div>
+          <div class="art-tile"><strong>Envío Chile</strong><span>Stark / Chilexpress</span></div>
+          <div class="art-tile"><strong>Pedido directo</strong><span>Cierre rápido por WhatsApp</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalogo">
+      <div class="container">
+        <div class="catalog-head">
+          <h2>Productos destacados</h2>
+          <div class="filters">
+            <button type="button" class="f-btn active" data-cat="todos">Todos</button>
+            <button type="button" class="f-btn" data-cat="cafe">Café</button>
+            <button type="button" class="f-btn" data-cat="accesorios">Accesorios</button>
+          </div>
+        </div>
+        <div class="grid" id="productGrid">
+          <article class="card" data-cat="cafe">
+            <div class="thumb t1">Andes Medio</div>
+            <div class="card-body">
+              <span class="cat">Café</span>
+              <h3>Blend Andes · 250 g</h3>
+              <p>Notas a cacao y nuez. Ideal para cafetera italiana o prensa francesa.</p>
+              <div class="card-foot"><span class="price">$9.990</span><button class="add-btn" data-name="Blend Andes 250g" data-price="9990">Agregar</button></div>
+            </div>
+          </article>
+          <article class="card" data-cat="cafe">
+            <div class="thumb t2">Sur Intenso</div>
+            <div class="card-body">
+              <span class="cat">Café</span>
+              <h3>Origen Sur · 500 g</h3>
+              <p>Cuerpo alto y tueste oscuro para espresso o café con leche.</p>
+              <div class="card-foot"><span class="price">$16.990</span><button class="add-btn" data-name="Origen Sur 500g" data-price="16990">Agregar</button></div>
+            </div>
+          </article>
+          <article class="card" data-cat="accesorios">
+            <div class="thumb t3">Prensa 600ml</div>
+            <div class="card-body">
+              <span class="cat">Accesorios</span>
+              <h3>Prensa Francesa Acero</h3>
+              <p>Doble pared térmica para mantener el calor por más tiempo.</p>
+              <div class="card-foot"><span class="price">$24.990</span><button class="add-btn" data-name="Prensa Francesa Acero" data-price="24990">Agregar</button></div>
+            </div>
+          </article>
+          <article class="card" data-cat="accesorios">
+            <div class="thumb t4">Molinillo</div>
+            <div class="card-body">
+              <span class="cat">Accesorios</span>
+              <h3>Molinillo Manual</h3>
+              <p>Molienda ajustable en 12 niveles con cuerpo metálico.</p>
+              <div class="card-foot"><span class="price">$29.990</span><button class="add-btn" data-name="Molinillo Manual" data-price="29990">Agregar</button></div>
+            </div>
+          </article>
+          <article class="card" data-cat="cafe">
+            <div class="thumb t5">Pack Casa</div>
+            <div class="card-body">
+              <span class="cat">Café</span>
+              <h3>Pack Degustación (3×250 g)</h3>
+              <p>Prueba tres perfiles distintos de tueste con despacho rebajado.</p>
+              <div class="card-foot"><span class="price">$26.990</span><button class="add-btn" data-name="Pack Degustación" data-price="26990">Agregar</button></div>
+            </div>
+          </article>
+          <article class="card" data-cat="accesorios">
+            <div class="thumb t6">Taza 300ml</div>
+            <div class="card-body">
+              <span class="cat">Accesorios</span>
+              <h3>Set 2 Tazas Cerámica</h3>
+              <p>Terminación mate artesanal apta para lavavajillas.</p>
+              <div class="card-foot"><span class="price">$14.990</span><button class="add-btn" data-name="Set 2 Tazas Cerámica" data-price="14990">Agregar</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito de compras">
+    <div class="drawer-head">
+      <strong>Tu carrito</strong>
+      <button type="button" class="rm-btn" id="closeCart">Cerrar</button>
+    </div>
+    <div class="drawer-items" id="cartItems"><p style="color:#57534E;font-size:0.9rem;">Tu carrito está vacío.</p></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Total</span><span id="cartTotal">$0</span></div>
+      <button type="button" class="wa-order" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
+      <div class="order-msg" id="orderMsg"></div>
+    </div>
+  </aside>
+
+  <footer>Taller Norte — Página demo de ejemplo construida por MarineCode.</footer>
+
+  <script>
+    const cart = [];
+    const fmt = (n) => '$' + n.toLocaleString('es-CL');
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const countEl = document.getElementById('cartCount');
+    const itemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const msgEl = document.getElementById('orderMsg');
+
+    function renderCart() {
+      countEl.textContent = cart.length;
+      if (!cart.length) {
+        itemsEl.innerHTML = '<p style="color:#57534E;font-size:0.9rem;">Tu carrito está vacío.</p>';
+        totalEl.textContent = '$0';
+        return;
+      }
+      let total = 0;
+      itemsEl.innerHTML = cart.map((item, i) => {
+        total += item.price;
+        return `<div class="d-item"><div><strong>${item.name}</strong><small>${fmt(item.price)}</small></div><button class="rm-btn" data-rm="${i}">Quitar</button></div>`;
+      }).join('');
+      totalEl.textContent = fmt(total);
+      itemsEl.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.onclick = () => { cart.splice(Number(btn.dataset.rm), 1); renderCart(); };
+      });
+    }
+
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.onclick = () => {
+        cart.push({ name: btn.dataset.name, price: Number(btn.dataset.price) });
+        renderCart();
+        msgEl.style.display = 'none';
+        drawer.classList.add('open'); backdrop.classList.add('open');
+      };
+    });
+
+    document.getElementById('openCart').onclick = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    document.getElementById('closeCart').onclick = backdrop.onclick = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+
+    document.getElementById('checkoutBtn').onclick = () => {
+      if (!cart.length) return;
+      const summary = cart.map(i => `• ${i.name} (${fmt(i.price)})`).join('\n');
+      msgEl.style.display = 'block';
+      msgEl.textContent = 'En tu tienda real este botón abre WhatsApp con el detalle listo para enviar:\n' + summary;
+    };
+
+    document.querySelectorAll('.f-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#productGrid .card').forEach(c => {
+          c.classList.toggle('hidden', cat !== 'todos' && c.dataset.cat !== cat);
+        });
+      };
+    });
+  </script>
+</body>
+</html>
