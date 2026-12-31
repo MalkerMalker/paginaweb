@@ -194,7 +194,7 @@
 
   <header>
     <div class="container nav">
-      <a href="#" class="logo">Estudio<span>Valdés</span></a>
+      <a href="#inicio" class="logo" id="demoBrandLink" aria-label="Volver al inicio de Estudio Valdés">Estudio<span>Valdés</span></a>
       <nav class="nav-links" aria-label="Menú principal">
         <a href="#servicios">Servicios</a>
         <a href="#obras">Obras realizadas</a>
@@ -205,7 +205,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div>
           <span class="kicker">Remodelaciones &amp; Electricidad · RM y V Región</span>
@@ -345,6 +345,12 @@
   <footer>Estudio Valdés — Ejemplo interactivo diseñado y programado por <strong>MarineCode</strong>.</footer>
 
   <script>
+    document.getElementById('demoBrandLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#inicio');
+    });
+
     document.querySelectorAll('.f-btn').forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll('.f-btn').forEach((b) => b.classList.toggle('active', b === btn));

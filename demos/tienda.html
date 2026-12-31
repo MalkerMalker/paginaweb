@@ -288,7 +288,7 @@
 
   <header class="store-nav">
     <div class="container nav-inner">
-      <a href="#" class="brand">Taller<span>Norte</span></a>
+      <a href="#inicio" class="brand" id="demoBrandLink" aria-label="Volver al inicio de Taller Norte">Taller<span>Norte</span></a>
       <nav class="nav-links" aria-label="Categorías">
         <a href="#catalogo">Café de grano</a>
         <a href="#catalogo">Accesorios</a>
@@ -301,7 +301,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div>
           <span class="kicker">Tostaduría independiente · Santiago</span>
@@ -550,6 +550,13 @@
 
       function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
       function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+
+      document.getElementById('demoBrandLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', '#inicio');
+      });
 
       document.getElementById('openCart').onclick = openDrawer;
       document.getElementById('closeCart').onclick = backdrop.onclick = closeDrawer;

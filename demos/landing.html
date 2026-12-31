@@ -166,9 +166,9 @@
   </div>
 
   <main class="wrap">
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div>
-        <span class="tag">ClimaSur · Instalación en 48 horas</span>
+        <a href="#inicio" class="tag" id="demoBrandLink" style="text-decoration:none;cursor:pointer;" aria-label="Volver al inicio de ClimaSur">ClimaSur · Instalación en 48 horas</a>
         <h1>Aire acondicionado instalado y listo para este verano.</h1>
         <p class="lead">Calcula al instante qué capacidad necesita tu espacio, revisa el valor instalado y agenda en un paso. Garantía escrita de 12 meses.</p>
         <a href="#calculadora" class="btn">Calcular equipo y valor</a>
@@ -263,6 +263,12 @@
       btns.forEach((b) => b.addEventListener('click', () => selectBtu(Number(b.dataset.btu), 'Plan elegido manualmente')));
       document.getElementById('bookBtn').addEventListener('click', () => {
         document.getElementById('bookMsg').style.display = 'block';
+      });
+
+      document.getElementById('demoBrandLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', '#inicio');
       });
 
       selectBtu(12000, 'Recomendado para 24 m²');
