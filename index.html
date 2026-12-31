@@ -1232,7 +1232,7 @@
               <li>Adaptada a celulares y carga rápida</li>
               <li>Lista para tu dominio .cl</li>
             </ul>
-            <div class="plan-time">Entrega estimada: 3 a 5 días hábiles</div>
+            <div class="plan-time">Entrega estimada: 1 a 3 días (según exigencias)</div>
             <button type="button" class="btn btn-outline btn-block quote-btn" data-plan="Landing Page">Cotizar Landing</button>
           </article>
 
@@ -1250,7 +1250,7 @@
               <li>Preparada para aparecer en Google</li>
               <li>Publicada con candado de seguridad</li>
             </ul>
-            <div class="plan-time">Entrega estimada: 5 a 10 días hábiles</div>
+            <div class="plan-time">Entrega estimada: 2 a 4 días (según exigencias)</div>
             <button type="button" class="btn btn-primary btn-block quote-btn" data-plan="Sitio Web Empresa">Cotizar Sitio Empresa</button>
           </article>
 
@@ -1268,7 +1268,7 @@
               <li>Lista para conectar pagos con tarjeta</li>
               <li>Sección de envíos y garantía</li>
             </ul>
-            <div class="plan-time">Entrega estimada: 7 a 14 días hábiles</div>
+            <div class="plan-time">Entrega estimada: 3 a 5 días (según exigencias)</div>
             <button type="button" class="btn btn-outline btn-block quote-btn" data-plan="Tienda Online / Catálogo">Cotizar Tienda</button>
           </article>
         </div>
@@ -1369,7 +1369,7 @@
             </details>
             <details>
               <summary>¿Cuánto demoran en entregar?</summary>
-              <p>Entre 3 y 14 días hábiles según el tipo de sitio, contando desde que nos envías tus textos, logo y fotos.</p>
+              <p>Entre 1 y 5 días dependiendo de las exigencias y el alcance del proyecto. El plazo exacto lo cuadramos contigo en la cotización durante la reunión, según tu preferencia.</p>
             </details>
             <details>
               <summary>¿Qué pasa si quiero cambios después?</summary>
@@ -1522,6 +1522,24 @@
       }
       window.addEventListener('resize', scaleIframes, { passive: true });
       scaleIframes();
+
+      // Top-left logo always returns smoothly to the top/lobby
+      document.querySelectorAll('.logo').forEach(function (logoLink) {
+        logoLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          const drawerEl = document.getElementById('mobileDrawer');
+          const toggleEl = document.getElementById('menuToggle');
+          if (drawerEl && drawerEl.classList.contains('open')) {
+            drawerEl.classList.remove('open');
+            toggleEl.setAttribute('aria-expanded', 'false');
+            drawerEl.setAttribute('aria-hidden', 'true');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (window.location.hash !== '#inicio') {
+            history.replaceState(null, '', '#inicio');
+          }
+        });
+      });
 
       // Mobile drawer
       const menuToggle = document.getElementById('menuToggle');
